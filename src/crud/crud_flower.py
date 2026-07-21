@@ -1,14 +1,14 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from models import models
-from schemas import schemas
-from api.dependence import async_session_dep, async_curr_flower_dep
+from src.models import models
+from src.schemas import schemas
+from src.api.dependence import async_session_dep, async_curr_flower_dep
 from sqlalchemy import select
 
 async def create_flower(
         flower: schemas.FlowerCreate,
         session: AsyncSession = async_session_dep
 ):
-    flower_info = flower.model_dump()
+    flower_info = flower.model_dump(mode='json')
     new_flower = models.Flowers(**flower_info)
     session.add(new_flower)
     await session.commit()

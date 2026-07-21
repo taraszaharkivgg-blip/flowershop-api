@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, ConfigDict, HttpUrl
 from typing import List
-from validators import Description
+from src.schemas.validators import Description
 
 class AdminBase(BaseModel):
     email: EmailStr
@@ -29,7 +29,7 @@ class FlowerBase(BaseModel):
     price: float
     description: Description = Field(None, max_length=1000)
     quantity: int
-    image_url: HttpUrl | None = None
+    image_url: str | None = None
 
 class FlowerCreate(FlowerBase):
     pass
@@ -40,8 +40,24 @@ class FlowerUpdate(BaseModel):
     price: float | None = None
     description: Description = Field(None, max_length=1000)
     quantity: int | None = None
-    image_url: HttpUrl | None = None
+    image_url: str | None = None
 
 class FlowerOut(FlowerBase):
+    id: int
+    model_config = ConfigDict(from_attributes=True)
+
+class OrderBase(BaseModel):
+    created_at: str
+    delivery_address: str
+    customer_id: int
+    items: List[str] | None = None
+
+class OrderCreate(OrderBase):
+    pass
+
+class OrderUpdate(OrderBase):
+    status: str
+
+class OrderOut(OrderBase):
     id: int
     model_config = ConfigDict(from_attributes=True)
